@@ -186,7 +186,7 @@ return (
 
     {/* Entrenador y director eligen atleta y crean tarjetas */}
     {puedeCrear && (
-      <div style={{ marginBottom: 10 }}>
+      <div className="mb-4">
         <label>
           Atleta:{' '}
           <select value={atletaSel ?? ''} onChange={(e) => setAtletaSel(Number(e.target.value))}>

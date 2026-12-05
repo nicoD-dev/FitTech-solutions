@@ -4,6 +4,8 @@ import Login from './components/Login';
 import { useAuth } from './useAuth';
 import { supabase } from './supabase';
 import CrearCuenta from './components/CrearCuenta';
+import "./global.css";
+
 
 export default function App() {
   const { session, perfil, cargando } = useAuth();
@@ -12,7 +14,7 @@ export default function App() {
   {/* Si no se detecta un perfil al recibir los datos */}
   if (!perfil) {
     return (
-      <div style={{ padding: 16 }}>
+      <div className='p-4'>
         <p>Tu usuario no tiene un perfil asignado. Pedile al director que lo cree.</p>
         <button onClick={() => supabase.auth.signOut()}>Salir</button>
       </div>
@@ -20,9 +22,10 @@ export default function App() {
   }
 
   return (
-    <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', width: '100vw'}}>
-      <h1>FitTech</h1>
-      <p style={{margin:0}}>
+    <div className="flex flex-col items-center min-h-screen w-full justify-items-center bg-blue-600">
+      
+      <h1 className="text-xl font-bold">FitTech</h1>
+      <p>
         {session.user.email} · {perfil.rol}{' '}
         <button onClick={() => supabase.auth.signOut()}>Salir</button>
       </p>
