@@ -22,7 +22,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex flex-col items-center min-h-screen w-full justify-items-center bg-blue-600">
+    <div className="flex flex-col items-center min-h-screen w-full justify-items-center bg-slate-600">
       
       <h1 className="text-xl font-bold">FitTech</h1>
       <p>

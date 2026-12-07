@@ -23,25 +23,27 @@ const entrar = async (e: FormEvent) => {
     setEnviando(false);
 };
 
-// Creates a predefined class that can be used by multiple input elements
-// py adds padding on Y axis
-const inputCls = "w-full border border-slate-400 rounded px-3 focus:outline-none py-1.5 focus:ring-4 ";
+// Loads logo SVG asset
+const logo = require('../assets/Fit-tech.svg');
 
 return (
     // Migrating from inline styles to Tailwind CSS
-    <div className="w-full min-h-screen bg-slate-700 flex flex-col items-center justify-center p-4">
-        <h1 className="text-5xl color-emerald-400">FitTech</h1>
+    <div className="w-full min-h-screen bg-slate-600 flex flex-col items-center justify-center p-4">
+        {/* Extracts uri from logo, otherwise it fails to load */}
+        <img src={logo.uri} alt="Fit-tech logo"
+        className="mx-auto h-16 w-auto mb-5"
+        />
         <form onSubmit={entrar} className="flex flex-col gap-4 w-full max-w-sm bg-blue-400 rounded shadow-lg p-2">
-        <input className={inputCls}
+        <input className="login-input"
         type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required/>
-        <input className={inputCls}
+        <input className="login-input"
         type="password" placeholder="Contraseña" value={password} onChange={(e) => setPassword(e.target.value)} required/>
         <button type="submit" 
         className="w-full bg-indigo-600 text-white font-bold rounded py-1 hover:bg-indigo-800 disabled:bg-slate-900 disabled:cursor-not-allowed" 
         disabled={enviando}>
             {enviando ? 'Ingresando' : 'Ingresar'}
         </button>
-        {error && <p style={{ color: 'red'}}>{error}</p>}
+        {error && <p className="color-red-500 font-bold text-lg">{error}</p>}
     </form>
     </div>
 )
