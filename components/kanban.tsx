@@ -154,13 +154,8 @@ const renderTarjeta = (t: Tarjeta) => (
     key={t.id_tarjeta}
     onClick={() => setSelected(t.id_tarjeta)}
     //se define el estilo de las tarjetas
-    style={{
-      background: 'white',
-      padding: 8,
-      marginBottom: 6,
-      cursor: 'pointer',
-      border: t.id_tarjeta === selected ? '3px solid green' : '3px solid transparent',
-    }}>
+    className={`bg-white p-2 mb-1.5 cursor-pointer border-[4px] ${t.id_tarjeta === selected ? 'border-green-600 rounded-xl' : 'border-transparent'} rounded`}
+    >
       {t.titulo}      
     </div>
 );
@@ -168,11 +163,8 @@ const renderTarjeta = (t: Tarjeta) => (
 const renderColumna = (col: {id: Estado; title: string}) => (
   <div 
   key={col.id}
-  style={{ flex: 1,
-  background: 'grey',
-  padding: 8, 
-  minHeight: 140
-  }}>
+  className="flex flex-col flex-1 p-2 min-h-[140] rounded-lg bg-violet-300 border-[4px] border-rose-400"
+  >
     <h3>{col.title}</h3>
     {/* Solo las tarjetas cuyo estado coincide con esta columna */}
     {tarjetas.filter((t) => t.estado === col.id).map(renderTarjeta)}
@@ -199,7 +191,7 @@ return (
         </label>
 
 
-        <form onSubmit={crearTarjeta} style={{display: 'flex', gap: 7, margin: 10, flexWrap: 'wrap'}}>
+        <form onSubmit={crearTarjeta} className="flex flex-wrap gap-[7] m-[10]">
           <input placeholder="Titulo" value={nuevoTitulo} onChange={(e) => setNuevoTitulo(e.target.value)} required/>
           <input placeholder="Descripcion" value={nuevaDesc} onChange={(e) => setNuevaDesc(e.target.value)}/>
           <select value={nuevoTipo} onChange={(e) => setNuevoTipo(e.target.value as TipoTarjeta)}>
@@ -215,30 +207,30 @@ return (
 
 
     {/* botones para mover la tarjeta seleccionada*/}
-    <div style={{ marginBottom: 10 }}>
+    <div className="mb-[10]">
 
       {/* Se desactiva si no hay columna a la que mover o no hay tarjeta seleccionada*/}
-      <button style={{marginRight:10}} onClick= {() => move(-1)} disabled={!tarjetaSelect || indexSelect === 0}>
+      <button className="btn-tarjeta-form" onClick= {() => move(-1)} disabled={!tarjetaSelect || indexSelect === 0}>
         {'<--'} Retroceder
       </button>
       
-      <button onClick= {() => move(1)} disabled={!tarjetaSelect || indexSelect === COLUMNS.length -1}>
+      <button className="btn-tarjeta-form" onClick= {() => move(1)} disabled={!tarjetaSelect || indexSelect === COLUMNS.length -1}>
         Avanzar {'-->'}
       </button>
       {/* Solo entrenador y director pueden eliminar tarjetas */}
       {puedeCrear && (
-        <button style={{marginLeft:10}} onClick={eliminarTarjeta} disabled={!tarjetaSelect}>
+        <button className="btn-tarjeta-form" onClick={eliminarTarjeta} disabled={!tarjetaSelect}>
           Eliminar tarjeta
         </button>
       )}
       {/* Muestra tarjeta seleccionada, o le dice al usuario que seleccione una*/}
-      <span style={{ marginLeft: 12 }}>
+      <span className="btn-tarjeta-form ml-[12]">
       {tarjetaSelect ? `Seleccionada: ${tarjetaSelect.titulo}` : 'Elegí una tarea'}
       </span>
     </div>
     
       {/* Alinea las columnas una al lado de la otra */}
-      <div style={{ display: 'flex', gap: 12 }}>
+      <div className="flex gap-3">
         {COLUMNS.map(renderColumna)}
       </div>
     </div>
