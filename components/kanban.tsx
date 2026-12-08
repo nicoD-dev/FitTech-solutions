@@ -179,9 +179,9 @@ return (
     {/* Entrenador y director eligen atleta y crean tarjetas */}
     {puedeCrear && (
       <div className="mb-4">
-        <label>
+        <label className="text-white font-bold text-[18px]">
           Atleta:{' '}
-          <select value={atletaSel ?? ''} onChange={(e) => setAtletaSel(Number(e.target.value))}>
+          <select className="p-0.5 px-1 text-black text-[16px]" value={atletaSel ?? ''} onChange={(e) => setAtletaSel(Number(e.target.value))}>
             {atletas.map((a) => (
               <option key={a.id_atleta} value={a.id_atleta}>
                 {a.apellido}, {a.nombre}
@@ -192,14 +192,14 @@ return (
 
 
         <form onSubmit={crearTarjeta} className="flex flex-wrap gap-[7] m-[10]">
-          <input placeholder="Titulo" value={nuevoTitulo} onChange={(e) => setNuevoTitulo(e.target.value)} required/>
-          <input placeholder="Descripcion" value={nuevaDesc} onChange={(e) => setNuevaDesc(e.target.value)}/>
+          <input className="p-0.5 px-1" placeholder="Titulo" value={nuevoTitulo} onChange={(e) => setNuevoTitulo(e.target.value)} required/>
+          <input className="p-0.5 px-1" placeholder="Descripcion" value={nuevaDesc} onChange={(e) => setNuevaDesc(e.target.value)}/>
           <select value={nuevoTipo} onChange={(e) => setNuevoTipo(e.target.value as TipoTarjeta)}>
             <option value='tecnica'>Técnica</option>
             <option value='apto_medico'>Apto medico</option>
             <option value='peso'>Peso</option>
           </select>
-          <button type="submit" disabled={!idAtleta}>Crear tarjeta</button>
+          <button className="btn-tarjeta-form" type="submit" disabled={!idAtleta}>Crear tarjeta</button>
         </form>
         {errorForm && <p style={{color: 'red'}}>{errorForm}</p>}
       </div>
@@ -224,7 +224,7 @@ return (
         </button>
       )}
       {/* Muestra tarjeta seleccionada, o le dice al usuario que seleccione una*/}
-      <span className="btn-tarjeta-form ml-[12]">
+      <span className="btn-tarjeta-form ml-[12] bg-orange-200">
       {tarjetaSelect ? `Seleccionada: ${tarjetaSelect.titulo}` : 'Elegí una tarea'}
       </span>
     </div>

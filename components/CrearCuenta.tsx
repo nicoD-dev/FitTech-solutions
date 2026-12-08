@@ -80,13 +80,13 @@ export default function CrearCuenta() {
         <>
         
     <form onSubmit={crear} style={{ display: 'flex', flexDirection: 'column', gap: 8, width: 260, marginTop: 18 }}>
-        <h3>Crear cuenta</h3>
+        <text className='text-center text-white font-bold text-xl'>Crear cuenta</text>
         {/* "required" y "minLength" hacen que el navegador valide antes de enviar */}
-        <input type='email' placeholder='email' value={email} onChange={(e) => setEmail(e.target.value)} required/>
-        <input type="password" placeholder="Contraseña (mín. 6)" value={password} onChange={(e) => setPassword(e.target.value)} minLength={6} required />
+        <input className='p-0.5 px-1' type='email' placeholder='email' value={email} onChange={(e) => setEmail(e.target.value)} required/>
+        <input className='p-0.5' type="password" placeholder="Contraseña (mín. 6)" value={password} onChange={(e) => setPassword(e.target.value)} minLength={6} required />
 
         {/* "as Rol" le indica a TypeScript que el valor del desplegable es uno de los tres roles */}
-        <select value={rol} onChange={(e) => setRol(e.target.value as Rol)}>
+        <select className='p-0.5 px-1' value={rol} onChange={(e) => setRol(e.target.value as Rol)}>
             <option value='atleta'>Atleta</option>
             <option value='entrenador'>Entrenador</option>
             <option value='director'>Director</option>
@@ -97,14 +97,14 @@ export default function CrearCuenta() {
             <>
             {/* Se piden datos de atleta nuevo */}
             <>
-            <input placeholder='Nombre' value={nombre} onChange={(e) => setNombre(e.target.value)} required />
-            <input placeholder='Apellido' value={apellido} onChange={(e) => setApellido(e.target.value)} required />  
-            <input type='number' placeholder='Categoría de peso (kg)' value={categoria} onChange={(e) => setCategoria(e.target.value)} min={30} max={200} required />
+            <input className='p-0.5 px-1' placeholder='Nombre' value={nombre} onChange={(e) => setNombre(e.target.value)} required />
+            <input className='p-0.5 px-1' placeholder='Apellido' value={apellido} onChange={(e) => setApellido(e.target.value)} required />  
+            <input className='p-0.5 px-1' type='number' placeholder='Categoría de peso (kg)' value={categoria} onChange={(e) => setCategoria(e.target.value)} min={30} max={200} required />
             </>
         </>
     )}
 
-    <button type="submit" disabled={enviando}>
+    <button className="bg-blue-400 p-1 rounded-md border-[3px] border-black font-bold" type="submit" disabled={enviando}>
         {/* Mientras "enviando" es true el boton queda desactivado y cambia su texto */}
         {enviando ? ' Creando...': 'Crear cuenta'}
         </button>
@@ -112,9 +112,9 @@ export default function CrearCuenta() {
         {error && <p style={{color: 'red', margin: 2}}>{error}</p>}
     </form>
     {/* Eliminar cuenta por email. La base rechaza a quien no sea director */}
-    <div style={{ display: 'flex', gap: 8, marginTop: 5 }}>
-        <input type='email' placeholder='email a eliminar' value={emailBorrar} onChange={(e) => setEmailBorrar(e.target.value)} />
-        <button onClick={eliminarCuenta} disabled={!emailBorrar}>Eliminar cuenta</button>
+    <div className='flex gap-2 mt-[5] p-0.5 px-1'>
+        <input className='p-0.5 px-1.5' type='email' placeholder='email a eliminar' value={emailBorrar} onChange={(e) => setEmailBorrar(e.target.value)} />
+        <button className="font-bold bg-blue-400 p-1 rounded-md border-[3px] border-black" onClick={eliminarCuenta} disabled={!emailBorrar}>Eliminar cuenta</button>
     </div>
     </>
     );    
