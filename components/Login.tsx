@@ -33,7 +33,7 @@ return (
         <img src={logo.uri} alt="Fit-tech logo"
         className="mx-auto h-16 w-auto mb-5"
         />
-        <form onSubmit={entrar} className="flex flex-col gap-4 w-full max-w-sm bg-blue-400 rounded shadow-lg p-2">
+        <form onSubmit={entrar} className="btn-account-interaction p-2 flex flex-col gap-4 w-full max-w-sm">
         <input className="login-input"
         type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required/>
         <input className="login-input"

@@ -140,7 +140,8 @@ export default function CrearCuenta() {
         </>
     )}
     
-    <button className="bg-blue-400 p-1 rounded-md border-[3px] border-black font-bold mb-2" type="submit" disabled={enviando}>
+
+    <button className="btn-account-interaction" type="submit" disabled={enviando}>
         {/* Mientras "enviando" es true el boton queda desactivado y cambia su texto */}
         {enviando ? ' Creando...': 'Crear cuenta'}
         </button>
@@ -148,23 +149,27 @@ export default function CrearCuenta() {
         {error && <p className="text-center text-xl -mt-2 mb-2 font-bold text-red-500">{error}</p>}
     </form>
 
+
+
     <text className='text-center text-white font-bold text-xl mt-7'>Cambiar contraseña</text>
     <form onSubmit={cambiarContraseña}>
     {/* Boton para cambiar la contraseña de un usuario */}
     <input className='p-0.5 px-1.5 mr-2' type='email' placeholder='email' value={emailPwCambiar} onChange={(e) => setemailPwCambiar(e.target.value)} />
     <input className='p-0.5 px-1.5' type='password' placeholder='Nueva contraseña' value={passwordCambiar} onChange={(e) => setPasswordCambiar(e.target.value)} minLength={6} required/>
-    <button type='submit' className='ml-2 bg-blue-400 p-1 rounded-md border-[3px] border-black font-bold mb-2'>
+    <button type='submit' className='ml-2 btn-account-interaction mb-2'>
         Cambiar contraseña
     </button>
     {mensajePw && <p className="text-center text-xl -mt-2 mb-2 font-bold text-green-500 ">{mensajePw}</p>}
     {errorPw && <p className="text-center text-xl -mt-2 mb-2 font-bold text-red-500">{errorPw}</p>}
     </form>
 
+
+
     <text className='text-center text-white font-bold text-xl mt-7'>Eliminar cuenta</text>
     {/* Eliminar cuenta por email. La base rechaza a quien no sea director */}
     <div className='flex gap-2 p-0.5 px-1'>
         <input className='gap-2 p-0.5 px-1.5' type='email' placeholder='email a eliminar' value={emailBorrar} onChange={(e) => setEmailBorrar(e.target.value)} />
-        <button className="font-bold bg-blue-400 p-1 rounded-md border-[3px] border-black" onClick={eliminarCuenta} disabled={!emailBorrar}>Eliminar cuenta</button>
+        <button className="btn-account-interaction" onClick={eliminarCuenta} disabled={!emailBorrar}>Eliminar cuenta</button>
         
     </div>
     {mensajeBorrar && <p className="m- text-center text-xl font-bold text-green-500 ">{mensajeBorrar}</p>}

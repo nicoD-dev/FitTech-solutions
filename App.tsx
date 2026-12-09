@@ -47,7 +47,7 @@ export default function App() {
       <text className='text-white font-bold mb-2 text-[18px]'>
         {session.user.email} · {perfil.rol}{' '}
         {/* Le dice al backend que se cierra la sesion de este usuario */}
-        <button className='bg-purple-500 font-semibold text-black px-2 rounded-md border-[3px] border-black' onClick={() => supabase.auth.signOut()}>Salir</button>
+        <button className='bg-purple-500 font-semibold text-black px-2 rounded-md border-[3px] border-black shadow-xl' onClick={() => supabase.auth.signOut()}>Salir</button>
       </text>
       {/* Se dibuja el tablero */}
       <div><Kanban rol={perfil.rol} idAtletaPropio={perfil.id_atleta}/></div>

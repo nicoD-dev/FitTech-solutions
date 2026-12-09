@@ -6,9 +6,12 @@
 @layer components {
 
     .btn-tarjeta-form {
-        @apply mr-[10] rounded-md px-1 py-0.5 border-[2px] border-black bg-violet-400;
+        @apply mr-[10] rounded-md px-1 py-0.5 border-[2px] border-black shadow-lg bg-blue-400;
     }
     .login-input {
         @apply w-full border border-slate-400 rounded-md px-3 focus:outline-none py-1.5 focus:ring-4;
+    }
+    .btn-account-interaction {
+        @apply bg-blue-400 rounded shadow-lg p-1 font-bold;
     }
 }
