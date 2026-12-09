@@ -13,24 +13,60 @@ export default function CrearCuenta() {
     const [mensaje, setMensaje] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null)
     const [enviando, setEnviando] = useState(false);
+    
     // Se define la categoria de peso del atleta
     const [categoria, setCategoria] = useState('');
+
     // Variable de mail usado para borrar cuenta
     const [emailBorrar, setEmailBorrar] = useState('');
+    const [mensajeBorrar, setMensajeBorrar] = useState<string | null>(null);
+    const [errorBorrar, setErrorBorrar] = useState<string | null>(null);
+
+    //Variables para cambiar contraseña
+    const [emailPwCambiar, setemailPwCambiar] = useState('');
+    const [passwordCambiar, setPasswordCambiar] = useState('');
+    const [mensajePw, setMensajePw] = useState<string | null>(null);
+    const [errorPw, setErrorPw] = useState<string | null>(null);
 
     const eliminarCuenta = async () => {
         if (!window.confirm(`¿Eliminar la cuenta ${emailBorrar}? Si es atleta, se borran también sus datos y tarjetas.`)) return;
-        setMensaje(null);
-        setError(null);
-        /// rpc() llama a la funcion SQL "eliminar_cuenta" de Supabase
+        setMensajeBorrar(null);
+        setErrorBorrar(null);
+        /// Llama a la Edge Function "eliminar-cuenta"
         const { data, error: error } = await supabase.functions.invoke('eliminar-cuenta', {body: {email: emailBorrar}});
-        if (error || data?.error) {
-        setError(data?.error || error.message);
+        if (error) {
+            let texto = error.message;
+            try {
+                texto = (await error.context.json()).error ?? texto;
+            } catch {}
+        setErrorBorrar(texto);
         return;
-        }
+    }
         setMensaje(`Cuenta ${emailBorrar} eliminada`);
         setEmailBorrar('');
     };
+
+    const cambiarContraseña = async (e: FormEvent) => {
+        e.preventDefault();
+        setMensajePw(null);
+        setErrorPw(null);
+
+        const { data, error: errorFn } = await supabase.functions.invoke('cambiar-password', {
+            body: { email: emailPwCambiar, password: passwordCambiar },
+        });
+
+        if (errorFn) {
+            let texto = errorFn.message;
+            try {
+                texto = (await errorFn.context.json()).error ?? texto;
+            } catch {}
+            setErrorPw(texto);
+            return;
+        }
+        setMensajePw(`Contraseña de ${emailPwCambiar} cambiada`);
+        setemailPwCambiar('');
+        setPasswordCambiar('');
+    }
 
     // Se ejecuta al enviar el formulario (boton de crear cuenta)
     const crear = async (e: FormEvent) =>
@@ -79,11 +115,11 @@ export default function CrearCuenta() {
     return (
         <>
         
-    <form onSubmit={crear} style={{ display: 'flex', flexDirection: 'column', gap: 8, width: 260, marginTop: 18 }}>
+    <form onSubmit={crear} className='flex flex-col gap-2 w-[260px] -mt-20'>
         <text className='text-center text-white font-bold text-xl'>Crear cuenta</text>
         {/* "required" y "minLength" hacen que el navegador valide antes de enviar */}
         <input className='p-0.5 px-1' type='email' placeholder='email' value={email} onChange={(e) => setEmail(e.target.value)} required/>
-        <input className='p-0.5' type="password" placeholder="Contraseña (mín. 6)" value={password} onChange={(e) => setPassword(e.target.value)} minLength={6} required />
+        <input className='p-0.5 px-1' type="password" placeholder="Contraseña (mín. 6)" value={password} onChange={(e) => setPassword(e.target.value)} minLength={6} required />
 
         {/* "as Rol" le indica a TypeScript que el valor del desplegable es uno de los tres roles */}
         <select className='p-0.5 px-1' value={rol} onChange={(e) => setRol(e.target.value as Rol)}>
@@ -103,19 +139,36 @@ export default function CrearCuenta() {
             </>
         </>
     )}
-
-    <button className="bg-blue-400 p-1 rounded-md border-[3px] border-black font-bold" type="submit" disabled={enviando}>
+    
+    <button className="bg-blue-400 p-1 rounded-md border-[3px] border-black font-bold mb-2" type="submit" disabled={enviando}>
         {/* Mientras "enviando" es true el boton queda desactivado y cambia su texto */}
         {enviando ? ' Creando...': 'Crear cuenta'}
         </button>
-        {mensaje && <p style={{color: 'green', margin: 2}}>{mensaje}</p>}
-        {error && <p style={{color: 'red', margin: 2}}>{error}</p>}
+        {mensaje && <p className="text-center text-xl -mt-2 mb-2 font-bold text-green-500 ">{mensaje}</p>}
+        {error && <p className="text-center text-xl -mt-2 mb-2 font-bold text-red-500">{error}</p>}
     </form>
+
+    <text className='text-center text-white font-bold text-xl mt-7'>Cambiar contraseña</text>
+    <form onSubmit={cambiarContraseña}>
+    {/* Boton para cambiar la contraseña de un usuario */}
+    <input className='p-0.5 px-1.5 mr-2' type='email' placeholder='email' value={emailPwCambiar} onChange={(e) => setemailPwCambiar(e.target.value)} />
+    <input className='p-0.5 px-1.5' type='password' placeholder='Nueva contraseña' value={passwordCambiar} onChange={(e) => setPasswordCambiar(e.target.value)} minLength={6} required/>
+    <button type='submit' className='ml-2 bg-blue-400 p-1 rounded-md border-[3px] border-black font-bold mb-2'>
+        Cambiar contraseña
+    </button>
+    {mensajePw && <p className="text-center text-xl -mt-2 mb-2 font-bold text-green-500 ">{mensajePw}</p>}
+    {errorPw && <p className="text-center text-xl -mt-2 mb-2 font-bold text-red-500">{errorPw}</p>}
+    </form>
+
+    <text className='text-center text-white font-bold text-xl mt-7'>Eliminar cuenta</text>
     {/* Eliminar cuenta por email. La base rechaza a quien no sea director */}
-    <div className='flex gap-2 mt-[5] p-0.5 px-1'>
-        <input className='p-0.5 px-1.5' type='email' placeholder='email a eliminar' value={emailBorrar} onChange={(e) => setEmailBorrar(e.target.value)} />
+    <div className='flex gap-2 p-0.5 px-1'>
+        <input className='gap-2 p-0.5 px-1.5' type='email' placeholder='email a eliminar' value={emailBorrar} onChange={(e) => setEmailBorrar(e.target.value)} />
         <button className="font-bold bg-blue-400 p-1 rounded-md border-[3px] border-black" onClick={eliminarCuenta} disabled={!emailBorrar}>Eliminar cuenta</button>
+        
     </div>
+    {mensajeBorrar && <p className="m- text-center text-xl font-bold text-green-500 ">{mensajeBorrar}</p>}
+    {errorBorrar && <p className="text-center text-xl font-bold text-red-500">{errorBorrar}</p>}
     </>
     );    
 }
