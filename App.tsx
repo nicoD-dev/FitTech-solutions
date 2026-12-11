@@ -44,7 +44,7 @@ export default function App() {
         <img src={logo.uri} alt="Fit-tech logo"
         className="mt-4 mx-auto h-12 w-auto mb-1"
         />
-      <text className='text-white font-bold mb-2 text-[18px] mt-28'>
+      <text className='text-white font-bold mb-2 text-[18px] md:mt-28'>
         {session.user.email} · {perfil.rol}{' '}
         {/* Le dice al backend que se cierra la sesion de este usuario */}
         <button className='bg-purple-500 font-semibold text-black px-2 rounded-md shadow-xl' onClick={() => supabase.auth.signOut()}>Salir</button>

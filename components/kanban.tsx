@@ -174,11 +174,13 @@ const renderColumna = (col: {id: Estado; title: string}) => (
 
     
 return (
-  <div>
+  <div className="w-full">
 
     {/* Entrenador y director eligen atleta y crean tarjetas */}
     {puedeCrear && (
-      <div className="mb-4">
+      // md es "medium screens", determina si mostrar algo dependiendo de la cantidad de pixeles
+      <div className="mb-4 bg-slate-700/60 rounded-lg border-8 border-slate-700/0 md:p-3 md:border-0">
+        <div className="flex flex-col md:flex-row items-center">
         <label className="text-white font-bold text-[18px]">
           Atleta:{' '}
           <select className="p-0.5 px-1 text-black text-[16px]" value={atletaSel ?? ''} onChange={(e) => setAtletaSel(Number(e.target.value))}>
@@ -190,19 +192,21 @@ return (
           </select>
         </label>
 
-
-        <form onSubmit={crearTarjeta} className="flex flex-wrap gap-[7] m-[10]">
-          <input className="p-0.5 px-1" placeholder="Titulo" value={nuevoTitulo} onChange={(e) => setNuevoTitulo(e.target.value)} required/>
-          <input className="p-0.5 px-1" placeholder="Descripcion" value={nuevaDesc} onChange={(e) => setNuevaDesc(e.target.value)}/>
-          <select value={nuevoTipo} onChange={(e) => setNuevoTipo(e.target.value as TipoTarjeta)}>
+        {/* Used md for separate PC and Mobile improvements */}
+        <form onSubmit={crearTarjeta} className="justify-center flex flex-wrap gap-[7] mt-2 m-1 md:m-[8] md:w-auto">
+          <input className="p-0.5 px-1 w-full md:w-auto" placeholder="Titulo" value={nuevoTitulo} onChange={(e) => setNuevoTitulo(e.target.value)} required/>
+          <input className="p-0.5 px-1 w-full md:w-auto" placeholder="Descripcion" value={nuevaDesc} onChange={(e) => setNuevaDesc(e.target.value)}/>
+          <select className="p-0.5 px-1" value={nuevoTipo} onChange={(e) => setNuevoTipo(e.target.value as TipoTarjeta)}>
             <option value='tecnica'>Técnica</option>
             <option value='apto_medico'>Apto medico</option>
             <option value='peso'>Peso</option>
           </select>
           <button className="btn-account-interaction" type="submit" disabled={!idAtleta}>Crear tarjeta</button>
         </form>
+        </div>
         {errorForm && <p style={{color: 'red'}}>{errorForm}</p>}
       </div>
+      
     )}
 
 
