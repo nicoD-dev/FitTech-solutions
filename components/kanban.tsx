@@ -199,7 +199,7 @@ return (
             <option value='apto_medico'>Apto medico</option>
             <option value='peso'>Peso</option>
           </select>
-          <button className="btn-tarjeta-form" type="submit" disabled={!idAtleta}>Crear tarjeta</button>
+          <button className="btn-account-interaction" type="submit" disabled={!idAtleta}>Crear tarjeta</button>
         </form>
         {errorForm && <p style={{color: 'red'}}>{errorForm}</p>}
       </div>
@@ -210,21 +210,21 @@ return (
     <div className="mb-[10]">
 
       {/* Se desactiva si no hay columna a la que mover o no hay tarjeta seleccionada*/}
-      <button className="btn-tarjeta-form" onClick= {() => move(-1)} disabled={!tarjetaSelect || indexSelect === 0}>
+      <button className="btn-account-interaction mr-2" onClick= {() => move(-1)} disabled={!tarjetaSelect || indexSelect === 0}>
         {'<--'} Retroceder
       </button>
       
-      <button className="btn-tarjeta-form" onClick= {() => move(1)} disabled={!tarjetaSelect || indexSelect === COLUMNS.length -1}>
+      <button className="btn-account-interaction mr-2" onClick= {() => move(1)} disabled={!tarjetaSelect || indexSelect === COLUMNS.length -1}>
         Avanzar {'-->'}
       </button>
       {/* Solo entrenador y director pueden eliminar tarjetas */}
       {puedeCrear && (
-        <button className="btn-tarjeta-form" onClick={eliminarTarjeta} disabled={!tarjetaSelect}>
+        <button className="btn-account-interaction" onClick={eliminarTarjeta} disabled={!tarjetaSelect}>
           Eliminar tarjeta
         </button>
       )}
       {/* Muestra tarjeta seleccionada, o le dice al usuario que seleccione una*/}
-      <span className="btn-tarjeta-form ml-[12] bg-orange-200">
+      <span className="text-white p-2 text-[20px] font-semibold ml-[12]">
       {tarjetaSelect ? `Seleccionada: ${tarjetaSelect.titulo}` : 'Elegí una tarea'}
       </span>
     </div>

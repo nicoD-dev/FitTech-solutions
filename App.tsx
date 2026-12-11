@@ -39,15 +39,15 @@ export default function App() {
       {/* Pantalla Kanban */}
       {/* Ejecuta movimiento de pantalla por 0.5 segundos */}
       <div className={"transition-transform duration-500 " + (verCuentas ? "-translate-x-full" : "translate-x-0")}>
-        <div className="flex flex-col items-center justify-center min-h-screen w-full justify-items-center bg-slate-600">
+        <div className="flex flex-col items-center min-h-screen w-full justify-items-center bg-slate-600">
       
         <img src={logo.uri} alt="Fit-tech logo"
-        className="mx-auto h-12 w-auto mb-1"
+        className="mt-4 mx-auto h-12 w-auto mb-1"
         />
-      <text className='text-white font-bold mb-2 text-[18px]'>
+      <text className='text-white font-bold mb-2 text-[18px] mt-28'>
         {session.user.email} · {perfil.rol}{' '}
         {/* Le dice al backend que se cierra la sesion de este usuario */}
-        <button className='bg-purple-500 font-semibold text-black px-2 rounded-md border-[3px] border-black shadow-xl' onClick={() => supabase.auth.signOut()}>Salir</button>
+        <button className='bg-purple-500 font-semibold text-black px-2 rounded-md shadow-xl' onClick={() => supabase.auth.signOut()}>Salir</button>
       </text>
       {/* Se dibuja el tablero */}
       <div><Kanban rol={perfil.rol} idAtletaPropio={perfil.id_atleta}/></div>
