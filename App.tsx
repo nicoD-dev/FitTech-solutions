@@ -64,18 +64,22 @@ export default function App() {
         className={"flex flex-col justify-center items-center absolute w-full min-h-screen bg-slate-600 p-4 md:pt-16 transition-transform duration-500 " + (verCuentas ? "translate-x-0" : "translate-x-full")} >
         <CrearCuenta />
       </div>}
-      {/* Boton lateral de cambio de pantalla */}
+      {/* Boton de cambio de pantalla */}
       {perfil.rol === 'director' && (
         <button
           type='button'
           // Invierte el valor de setVercuentas. !false = true y viceversa
           onClick={() => setVerCuentas((i) => !i)}
           className={
-            // Fija el boton a un punto de la pantalla. Cambia de lado segun verCuentas
+            // En telefonos el boton esta fijo junto al logo (+ variables que usa siempre)
+            "fixed top-2 right-2 px-3 rounded-lg hover:bg-slate-900 text-white cursor-pointer z-50 " +
+
+            // En PC fija el boton a un punto de la pantalla. Cambia de lado segun verCuentas
             // Se posiciona izquierda o derecha con ternary operator
-            "fixed top-1/2 -translate-y-1/2 z-50 bg-slate-800 text-white px-2 py-4 cursor-pointer hover:bg-slate-900 [writing-mode:vertical-rl] " +
-            (verCuentas ? "left-0 rounded-r-lg" : "right-0 rounded-l-lg")
+            "md:top-1/2 md:-translate-y-1/2 bg-slate-800 py-4 md:rounded-none hover:bg-slate-900 md:[writing-mode:vertical-rl] " +
+            (verCuentas ? "md:left-0 md:right-auto md:rounded-r-lg" : "md:right-0 md:rounded-l-lg")
           }
+
           >
             {/* Si verCuentas es true, el boton dice "Kanban", si no, "Cuentas"*/}
           {verCuentas ? 'Kanban' : 'Cuentas'}

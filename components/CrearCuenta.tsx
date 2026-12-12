@@ -151,11 +151,12 @@ export default function CrearCuenta() {
 
     
     <text className='text-center text-white font-bold text-xl mt-7'>Cambiar contraseña</text>
-    <form onSubmit={cambiarContraseña}>
+    <form onSubmit={cambiarContraseña} className='flex flex-col gap-2 w-[260px]
+    md:flex-row md:gap-0 md:w-auto'>
     {/* Boton para cambiar la contraseña de un usuario */}
-    <input className='p-0.5 px-1.5 mr-2 flex' type='email' placeholder='email' value={emailPwCambiar} onChange={(e) => setemailPwCambiar(e.target.value)} />
+    <input className='p-0.5 px-1.5 md:mr-2' type='email' placeholder='email' value={emailPwCambiar} onChange={(e) => setemailPwCambiar(e.target.value)} />
     <input className='p-0.5 px-1.5' type='password' placeholder='Nueva contraseña' value={passwordCambiar} onChange={(e) => setPasswordCambiar(e.target.value)} minLength={6} required/>
-    <button type='submit' className='ml-2 btn-account-interaction '>
+    <button type='submit' className='md:ml-2 btn-account-interaction '>
         Cambiar contraseña
     </button>
     {mensajePw && <p className="text-center text-xl -mt-2 mb-2 font-bold text-green-500 ">{mensajePw}</p>}
