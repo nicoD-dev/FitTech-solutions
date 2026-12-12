@@ -36,8 +36,10 @@ export default function App() {
     // Contenedor para ejecutar el movimiento entre 2 pantallas
     <div className='relative w-full overflow-x-hidden overflow-y-auto flex flex-col'>
       {/* md se usa para cambiar/mostrar algo solo en pantallas grandes (PC) */}
-      <img src={logo.uri} alt="Fit-tech logo" className="absolute top-4 left-5 z-10 h-10 w-auto
-      md:mt-4 md:h-12 md:-translate-x-1/2 md:left-1/2"/>
+      <img src={logo.uri} alt="Fit-tech logo" className={"absolute top-4 z-10 h-10 w-auto " + 
+      "md:mt-4 md:h-12 md:-translate-x-1/2 md:left-1/2 " +
+      // Si el usuario tiene rol de director el logo deja espacio para el boton
+      (perfil.rol === 'director' ? "left-5" : "-translate-x-1/2 left-1/2" ) }/>
 
       {/* Pantalla Kanban */}
       {/* Ejecuta movimiento de pantalla por 0.5 segundos */}
