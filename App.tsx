@@ -35,16 +35,16 @@ export default function App() {
   return (
     // Contenedor para ejecutar el movimiento entre 2 pantallas
     <div className='relative w-full overflow-hidden flex flex-col'>
+      <img src={logo.uri} alt="Fit-tech logo" className="absolute top-4 left-5 z-10 h-10 w-auto
+      md:mt-4 md:h-12 md:-translate-x-1/2 md:left-1/2"/>
 
       {/* Pantalla Kanban */}
       {/* Ejecuta movimiento de pantalla por 0.5 segundos */}
       <div className={"transition-transform duration-500 " + (verCuentas ? "-translate-x-full" : "translate-x-0")}>
         <div className="flex flex-col items-center min-h-screen w-full justify-items-center bg-slate-600">
       
-        <img src={logo.uri} alt="Fit-tech logo"
-        className="mt-4 mx-auto h-12 w-auto mb-1"
-        />
-      <text className='text-white font-bold mb-2 text-[18px] md:mt-28'>
+        
+      <text className='text-white font-bold mb-2 text-[18px] mt-20 md:mt-28'>
         {session.user.email} · {perfil.rol}{' '}
         {/* Le dice al backend que se cierra la sesion de este usuario */}
         <button className='bg-purple-500 font-semibold text-black px-2 rounded-md shadow-xl' onClick={() => supabase.auth.signOut()}>Salir</button>
@@ -61,7 +61,7 @@ export default function App() {
       {perfil.rol === 'director' && 
       <div
         // Se centra el contenido, y se cubre toda la ventana
-        className={"flex flex-col justify-center items-center absolute top-0 left-0 w-full min-h-screen bg-slate-600 p-4 transition-transform duration-500 " + (verCuentas ? "translate-x-0" : "translate-x-full")} >
+        className={"flex flex-col justify-center items-center absolute w-full min-h-screen bg-slate-600 p-4 md:pt-16 transition-transform duration-500 " + (verCuentas ? "translate-x-0" : "translate-x-full")} >
         <CrearCuenta />
       </div>}
       {/* Boton lateral de cambio de pantalla */}

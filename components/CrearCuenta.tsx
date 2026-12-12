@@ -149,14 +149,13 @@ export default function CrearCuenta() {
         {error && <p className="text-center text-xl -mt-2 mb-2 font-bold text-red-500">{error}</p>}
     </form>
 
-
-
+    
     <text className='text-center text-white font-bold text-xl mt-7'>Cambiar contraseña</text>
     <form onSubmit={cambiarContraseña}>
     {/* Boton para cambiar la contraseña de un usuario */}
-    <input className='p-0.5 px-1.5 mr-2' type='email' placeholder='email' value={emailPwCambiar} onChange={(e) => setemailPwCambiar(e.target.value)} />
+    <input className='p-0.5 px-1.5 mr-2 flex' type='email' placeholder='email' value={emailPwCambiar} onChange={(e) => setemailPwCambiar(e.target.value)} />
     <input className='p-0.5 px-1.5' type='password' placeholder='Nueva contraseña' value={passwordCambiar} onChange={(e) => setPasswordCambiar(e.target.value)} minLength={6} required/>
-    <button type='submit' className='ml-2 btn-account-interaction mb-2'>
+    <button type='submit' className='ml-2 btn-account-interaction '>
         Cambiar contraseña
     </button>
     {mensajePw && <p className="text-center text-xl -mt-2 mb-2 font-bold text-green-500 ">{mensajePw}</p>}
@@ -165,7 +164,8 @@ export default function CrearCuenta() {
 
 
 
-    <text className='text-center text-white font-bold text-xl mt-7'>Eliminar cuenta</text>
+
+    <text className='text-center text-white font-bold text-xl mt-5'>Eliminar cuenta</text>
     {/* Eliminar cuenta por email. La base rechaza a quien no sea director */}
     <div className='flex gap-2 p-0.5 px-1'>
         <input className='gap-2 p-0.5 px-1.5' type='email' placeholder='email a eliminar' value={emailBorrar} onChange={(e) => setEmailBorrar(e.target.value)} />
