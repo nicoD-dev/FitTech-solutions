@@ -34,14 +34,15 @@ export default function App() {
 
   return (
     // Contenedor para ejecutar el movimiento entre 2 pantallas
-    <div className='relative w-full overflow-hidden flex flex-col'>
+    <div className='relative w-full overflow-x-hidden overflow-y-auto flex flex-col'>
+      {/* md se usa para cambiar/mostrar algo solo en pantallas grandes (PC) */}
       <img src={logo.uri} alt="Fit-tech logo" className="absolute top-4 left-5 z-10 h-10 w-auto
       md:mt-4 md:h-12 md:-translate-x-1/2 md:left-1/2"/>
 
       {/* Pantalla Kanban */}
       {/* Ejecuta movimiento de pantalla por 0.5 segundos */}
       <div className={"transition-transform duration-500 " + (verCuentas ? "-translate-x-full" : "translate-x-0")}>
-        <div className="flex flex-col items-center min-h-screen w-full justify-items-center bg-slate-600">
+        <div className="flex flex-col items-center min-h-screen w-full justify-items-center bg-slate-600 pb-6 pl-1 pr-3">
       
         
       <text className='text-white font-bold mb-2 text-[18px] mt-20 md:mt-28'>
@@ -50,7 +51,8 @@ export default function App() {
         <button className='bg-purple-500 font-semibold text-black px-2 rounded-md shadow-xl' onClick={() => supabase.auth.signOut()}>Salir</button>
       </text>
       {/* Se dibuja el tablero */}
-      <div><Kanban rol={perfil.rol} idAtletaPropio={perfil.id_atleta}/></div>
+      {/* Ocupa el maximo ancho de pantalla solo en telefono, evitando que se corten las tarjetas */}
+      <div className='w-full md:w-auto'><Kanban rol={perfil.rol} idAtletaPropio={perfil.id_atleta}/></div>
 
     {/* Se cierran los div del kanban */}
       </div>

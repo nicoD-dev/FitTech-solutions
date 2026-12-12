@@ -154,7 +154,7 @@ const renderTarjeta = (t: Tarjeta) => (
     key={t.id_tarjeta}
     onClick={() => setSelected(t.id_tarjeta)}
     //se define el estilo de las tarjetas
-    className={`bg-white p-2 mb-1.5 cursor-pointer border-[4px] ${t.id_tarjeta === selected ? 'border-green-600 rounded-xl' : 'border-transparent'} rounded`}
+    className={`bg-white break-words p-2 mb-1.5 cursor-pointer border-[4px] ${t.id_tarjeta === selected ? 'border-green-600 rounded-xl' : 'border-transparent'} rounded`}
     >
       {t.titulo}      
     </div>
@@ -163,7 +163,7 @@ const renderTarjeta = (t: Tarjeta) => (
 const renderColumna = (col: {id: Estado; title: string}) => (
   <div 
   key={col.id}
-  className="flex flex-col flex-1 p-2 min-h-[140] rounded-lg bg-violet-300 border-[4px] border-rose-400"
+  className="flex flex-col flex-1 p-2 min-h-[140] min-w-0 rounded-lg bg-violet-300 border-[4px] border-rose-400"
   >
     <h3>{col.title}</h3>
     {/* Solo las tarjetas cuyo estado coincide con esta columna */}
@@ -178,7 +178,7 @@ return (
 
     {/* Entrenador y director eligen atleta y crean tarjetas */}
     {puedeCrear && (
-      // md es "medium screens", determina si mostrar algo dependiendo de la cantidad de pixeles
+      // md es "medium displays", determina si mostrar algo dependiendo de la cantidad de pixeles
       <div className="mb-4 bg-slate-700/60 rounded-lg border-8 border-slate-700/0 md:p-3 md:border-0">
         <div className="flex flex-col md:flex-row items-center">
         <label className="text-white font-bold text-[18px]">
@@ -211,7 +211,7 @@ return (
 
 
     {/* botones para mover la tarjeta seleccionada*/}
-    <div className="mb-[10]">
+    <div className="mb-[10] flex flex-wrap justify-center">
 
       {/* Se desactiva si no hay columna a la que mover o no hay tarjeta seleccionada*/}
       <button className="btn-account-interaction mr-2" onClick= {() => move(-1)} disabled={!tarjetaSelect || indexSelect === 0}>
@@ -228,13 +228,13 @@ return (
         </button>
       )}
       {/* Muestra tarjeta seleccionada, o le dice al usuario que seleccione una*/}
-      <span className="text-white p-2 text-[20px] font-semibold ml-[12]">
+      <span className="text-white p-2 text-[20px] font-semibold ml-[12] break-words min-w-0 max-w-full">
       {tarjetaSelect ? `Seleccionada: ${tarjetaSelect.titulo}` : 'Elegí una tarea'}
       </span>
     </div>
     
-      {/* Alinea las columnas una al lado de la otra */}
-      <div className="flex gap-3">
+      {/* Alinea como columnas en telefono y como fila en PC, y dibuja las tarjetas*/}
+      <div className="flex flex-col md:flex-row gap-3">
         {COLUMNS.map(renderColumna)}
       </div>
     </div>
